@@ -98,7 +98,7 @@ public async void RunHelloWorld()
 }
 ```
 
-One last step, your request must be handled, and the handler shall publish a response
+One last step, your request must be handled, and the handler shall publish a response.
 To handle the request, subscribe your request and provide a handling method.
 
 ```
