@@ -1,4 +1,4 @@
-This page describe show pub sub are used in order to make a buffer.
+This page describes how pub sub is used in order to make a buffer.
 
 # Publish/Subscribe
 Get familiar with Pub/Sub
