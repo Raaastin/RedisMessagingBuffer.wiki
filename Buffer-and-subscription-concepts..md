@@ -2,7 +2,9 @@ This page describes how pub sub is used in order to make a buffer.
 
 # Publish/Subscribe
 Get familiar with Pub/Sub
+
 https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern
+
 https://redis.io/docs/interact/pubsub/
 
 # Buffer concept
