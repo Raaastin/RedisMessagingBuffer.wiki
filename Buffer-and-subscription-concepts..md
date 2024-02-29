@@ -13,23 +13,24 @@ When calling for **SendRequestAsync**, the method returns an aggregated Response
 The Send method is responsible to send the request, wait for response and aggregate the result. 
 
 # Using pub/sub
-In order to achieve the previous concept, various subscription are made.  Some subscription are explicit and persitent, some other are temporary and automated. 
+In order to achieve the previous concept, various subscriptions are made. Some subscriptions are explicit and persistent, some others are temporary and automated. 
 
 ## Persistent subscriptions: 
 Persistent subscriptions should be made at the start of the application and should not be dropped. 
 Those subscriptions ensure that your application instances are all listening for incomming request. 
-In the Getting Started example (https://github.com/Raaastin/RedisMessagingBuffer/wiki/Getting-Started) The subscription to HelloWorldRequest is a persistent subscription. It's done explicitely when the application start. 
+In the Getting Started example (https://github.com/Raaastin/RedisMessagingBuffer/wiki/Getting-Started) the subscription to HelloWorldRequest is a persistent subscription. It's done explicitely when the application starts. 
 
 ## Temporary Subscription: 
-Each time a buffer send a request, it performs a temporary subscription to a temporary channel. 
+Each time a buffer sends a request, it performs a temporary subscription to a temporary channel. 
 
 This channel is dedicated for listening to any incoming responses. In the Getting Started section, when after publishing the HelloWorld Request, the HelloWorld buffer subscribe to a channel "Response:[uniqueTemporaryId]".
 
 All those temporary subscriptions are automatically made by the buffer. 
 
 ## Detail of subscriptions
-- Subscribing to "Any Request" makes your application to subscribe to the channel "Request:*:*". 
-The associated handling method will be fired each time a buffer publish its request.
+
+- Subscribing to "Any Request" makes your application to subscribe to the channel "Request:*:*". (not recommended unless you like switch case)
+The associated handling method will be fired each time a buffer publish its request, of any type.
 
 - Subscribing to a Request (ex: MyRequest.cs) make your application to Subscribe to the channel "Request:*:MyRequest"
 The associated handling method will be fired each time a buffer publish a request of type "MyRequest".
