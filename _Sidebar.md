@@ -1,1 +1,2 @@
 # [Introduction](https://github.com/Raaastin/RedisMessagingBuffer/wiki/Introduction#redis-messaging-buffer)
+## [What is it](https://github.com/Raaastin/RedisMessagingBuffer/wiki/Introduction#what-is-it)
