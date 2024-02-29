@@ -105,3 +105,15 @@ To handle the request, subscribe your request and provide a handling method.
 var messaging = _serviceProvider.GetRequiredService<IMessaging>();
 messaging.SubscribeRequestAsync<HelloWorldRequest>(OnHelloWorldRequestReceived);
 ```
+
+Example of handling method
+```
+private async void OnHelloWorldRequestReceived(string correlationId, HelloWorldRequest request)
+{
+    var messaging = _serviceProvider.GetRequiredService<IMessaging>();
+    await messaging.PublishResponseAsync(correlationId, new HelloWorldResponse(correlationId)
+    {
+        InstanceResponse = $"Hello from {Environment.MachineName}"
+    });
+}
+```
