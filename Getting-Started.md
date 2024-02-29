@@ -121,11 +121,11 @@ private async void OnHelloWorldRequestReceived(string correlationId, HelloWorldR
 ## Result example: 
 Here is the result of HelloWorld in a small web application. 
 
-Context: 5 application are running under 5 different docker containers (all of them as their own machine name)
+Context: 5 instances of HelloWorld app are running as 5 different docker containers (all of them have their own machine name)
 
 ![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/76802455-8ae8-4f96-9e97-544e584489cd)
 
-The running application is a simple Hello World page. When clicking the button, the Hello World feature is called. 
+The running application is a simple Hello World page. When clicking the button, the Hello World feature is called. (concatenating helloworld from every instances)
 
 ![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/513bcb1d-f693-43d6-b864-038e95d5f9c8)
 
