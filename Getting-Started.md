@@ -117,3 +117,22 @@ private async void OnHelloWorldRequestReceived(string correlationId, HelloWorldR
     });
 }
 ```
+
+## Result example: 
+Here is the result of HelloWorld in a small web application. 
+
+Context: 5 application are running under 5 different docker containers (all of them as their own machine name)
+
+![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/76802455-8ae8-4f96-9e97-544e584489cd)
+
+The running application is a simple Hello World page. When clicking the button, the Hello World feature is called. 
+
+![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/513bcb1d-f693-43d6-b864-038e95d5f9c8)
+
+The results: 
+The button can be clicked from any of the instance, it's always responding with the expected concatenated hello worlds
+
+![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/ac6f216a-d9af-490f-bb4c-a010411222f0)
+![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/6b38e732-567b-4e8e-9339-f270cb39cf78)
+![image](https://github.com/Raaastin/RedisMessagingBuffer/assets/160628718/b826d67a-0be2-4f0f-8178-1e178d0db6ae)
+
