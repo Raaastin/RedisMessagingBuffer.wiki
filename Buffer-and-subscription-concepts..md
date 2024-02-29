@@ -28,8 +28,18 @@ This channel is dedicated for listening to any incoming responses. In the Gettin
 All those temporary subscriptions are automatically made by the buffer. 
 
 ## Detail of subscriptions
-- When using Messaging.Buffer, all of your application instances will subscribe to pub/sub channel "Request:\*:\*".
-- (optional) it's possible to perform several independant subsciption instead (ex: "Request:\*:RequestA", "Request:\*:\RequestB", etc)
-- Each time a buffer is created, on sending the request, the buffer will subscribe to channel "Response:\[your.buffer.unique.id\]" in order to handle all incoming responses
-- Each instance of the application, on request received, shall handle the request and respond to channel "Response:\[your.buffer.unique.id\]"
-- Once all responses are received, or after a time out delay, the channel "Response:\[your.buffer.unique.id\]" is unsubscribed by the buffer, the responses are aggregated and returned.
+- Subscribing to "Any Request" makes your application to subscribe to the channel "Request:*:*". 
+The associated handling method will be fired each time a buffer publish its request.
+
+- Subscribing to a Request (ex: MyRequest.cs) make your application to Subscribe to the channel "Request:*:MyRequest"
+The associated handling method will be fired each time a buffer publish a request of type "MyRequest".
+
+Each time a buffer calls for the method SendRequestAsync, the following operations are done in order: 
+1. The buffer makes a subscription to a temporary channel "Response:[uniqueId]"
+2. The buffer publish the request with channel "Request:[uniqueId]:MyRequest"
+3. Additionnaly, the buffer handle itself all incomming responses and is responsible to fill ResponseCollection.
+4. After all responses are received, or after a timeout, the subscription to ""Response:[uniqueId]" is closed (unsubscribe)
+5. All response are aggregated into a single Response object, which is return as SendRequestAsync's result. 
+
+- Additionnaly, every instance of the application shall handle MyResquest when received, an publish the response.
+
