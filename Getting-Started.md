@@ -1,7 +1,7 @@
 # Requirements
 A Redis server running that provides the pub/sub service
 
-## Configuration
+# Configuration
 Add your redis connexion string to your application file.
 
 ```
@@ -15,7 +15,7 @@ Add your redis connexion string to your application file.
 }
 ```
 
-## Service Registration
+# Service Registration
 In your application startup, register the service.
 
 ```
@@ -23,7 +23,7 @@ var services = builder.Services;
 services.AddMessagingBuffer(builder.Configuration, "Redis");
 ```
 
-## Buffer Registration
+# Buffer Registration
 In your application startup, register your buffer, request, response classes.
 Note: you need to write these classes first. See the next section.
 
@@ -31,8 +31,8 @@ Note: you need to write these classes first. See the next section.
 services.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>()
 ```
 
-## Write your first buffer
-### Request class
+# Write your first buffer
+## Request class
 Your request class must implement RequestBase
 ```
 public class HelloWorldRequest : RequestBase
@@ -40,7 +40,7 @@ public class HelloWorldRequest : RequestBase
 }
 ```
 
-### Response class
+## Response class
 your response class must implement ResponseBase
 ```
 public class HelloWorldResponse : ResponseBase
@@ -52,7 +52,7 @@ public class HelloWorldResponse : ResponseBase
 }
 ```
 
-### Buffer class
+## Buffer class
 Your buffer class must implement RequestBufferBase.
 
 Important: Write your own implementation Aggregate() method. 
