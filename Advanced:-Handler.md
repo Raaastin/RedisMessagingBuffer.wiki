@@ -7,11 +7,11 @@ Messaging Buffer allows you to create Handler classes.
 A Handler is a class dedicated to handle received request sent from a Buffer class.
 
 ## Create a Handler
-Your handler classe shall inherite from the abstract class HandlerBase<TRequest>
+Your handler classe shall inherite from the abstract class HandlerBase<TRequest>.
 Your handler class shall override the Handle method. 
 
-Handle method is executed when a request is received. 
-Handle method shall send a response by calling Respond method from the base class.
+Handle() method is executed when a request is received. 
+Handle() method shall send a response by calling Respond method from the base class.
 
 Finally, the Handler class shall use the "Handler" attribute (full name: HandlerAttribute). 
 This attribute is used later for Handler registration.
