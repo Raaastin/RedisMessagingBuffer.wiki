@@ -34,10 +34,34 @@ public class HelloWorldHandler : HandlerBase<HelloWorldRequest>
 
 ## Register handlers
 Register handler in application Startup: 
+Handler(s) can be registered using 3 ways. 
 
+Register a single Handler
 ```
 var services = builder.Services;
-services.RegisterHandlers();
+services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
+{
+    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
+    cfg.RegisterHandler<HelloWorldRequest, HelloWorldHandler>();
+})
+```
+or
+```
+var services = builder.Services;
+services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
+{
+    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse, HelloWorldHandler>();
+})
+```
+
+Register all handlers at once
+```
+var services = builder.Services;
+services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
+{
+    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
+    cfg.RegisterHandlers();
+})
 ```
 
 The RegisterHandlers() method will add, as Singleton service, every type that uses the "Handler" attribute.
