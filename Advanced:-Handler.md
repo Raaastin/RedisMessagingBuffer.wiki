@@ -42,7 +42,7 @@ var services = builder.Services;
 services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
 {
     cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
-    **cfg.RegisterHandler<HelloWorldRequest, HelloWorldHandler>();**
+    cfg.RegisterHandler<HelloWorldRequest, HelloWorldHandler>();
 })
 ```
 or
@@ -50,7 +50,7 @@ or
 var services = builder.Services;
 services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
 {
-    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse, **HelloWorldHandler**>();
+    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse, HelloWorldHandler>();
 })
 ```
 
