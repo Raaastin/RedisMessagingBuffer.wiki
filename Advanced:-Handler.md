@@ -36,7 +36,7 @@ public class HelloWorldHandler : HandlerBase<HelloWorldRequest>
 }
 ```
 
-## Register handle
+## Register handlers
 Register handler in application Startup: 
 
 ```
@@ -46,7 +46,7 @@ services.RegisterHandlers();
 
 The RegisterHandlers() method will add, as Singleton service, every type that uses the "Handler" attribute.
 
-## Subscribe handler
+## Subscribe handlers
 by default, there is no messaging subscription that links a handler and a request. 
 Subscribe handlers
 
