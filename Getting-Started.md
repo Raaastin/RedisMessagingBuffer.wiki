@@ -15,21 +15,17 @@ Add your redis connexion string to your application file.
 }
 ```
 
-# Service Registration
+# Service Registration and configuration
 In your application startup, register the service.
 
 ```
 var services = builder.Services;
-services.AddMessagingBuffer(builder.Configuration, "Redis");
+services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
+{
+    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
+})
 ```
-
-# Buffer Registration
-In your application startup, register your buffer, request, response classes.
-Note: you need to write these classes first. See the next section.
-
-```
-services.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>()
-```
+Note: HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse needs to be written. See the next section.
 
 # Write your first buffer
 ## Request class
@@ -55,7 +51,7 @@ public class HelloWorldResponse : ResponseBase
 ## Buffer class
 Your buffer class must implement RequestBufferBase.
 
-Important: Write your own implementation Aggregate() method. 
+Important: Write your own implementation of Aggregate() method. 
 
 It produces a single ResponseBase.
 
