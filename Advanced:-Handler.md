@@ -42,7 +42,7 @@ var services = builder.Services;
 services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
 {
     cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
-    cfg.RegisterHandler<HelloWorldRequest, HelloWorldHandler>();
+    **cfg.RegisterHandler<HelloWorldRequest, HelloWorldHandler>();**
 })
 ```
 or
@@ -50,7 +50,7 @@ or
 var services = builder.Services;
 services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
 {
-    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse, HelloWorldHandler>();
+    cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse, **HelloWorldHandler**>();
 })
 ```
 
@@ -72,7 +72,9 @@ Subscribe handlers
 
 ```
 _messaging.SubscribeHandlers();
+```
 or
+```
 _messaging.SubscribeHandler<THandler, TRequest>();
 ```
 This will call the Subscribe() method from every Handler (or the specified Handler). 
