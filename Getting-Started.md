@@ -25,7 +25,16 @@ services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
     cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
 })
 ```
+or 
+```
+var services = builder.Services;
+services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
+{
+    cfg.AutomaticConfiguration();
+})
+```
 Note: HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse need to be written. See the next section.
+Note: AutomaticConfiguration() searches for all existing requests, buffers or handlers and register them.
 
 # Write your first buffer
 ## Request class
