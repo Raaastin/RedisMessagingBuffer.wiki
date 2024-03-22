@@ -25,7 +25,7 @@ services.AddMessagingBuffer(Configuration, "Redis", (cfg) =>
     cfg.AddBuffer<HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse>();
 })
 ```
-Note: HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse needs to be written. See the next section.
+Note: HelloWorldRequestBuffer, HelloWorldRequest, HelloWorldResponse need to be written. See the next section.
 
 # Write your first buffer
 ## Request class
