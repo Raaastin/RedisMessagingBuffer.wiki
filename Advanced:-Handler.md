@@ -13,11 +13,7 @@ Your handler class shall override the Handle method.
 Handle() method is executed when a request is received. 
 Handle() method shall send a response by calling Respond method from the base class.
 
-Finally, the Handler class shall use the "Handler" attribute (full name: HandlerAttribute). 
-This attribute is used later for Handler registration.
-
 ```
-[Handler]
 public class HelloWorldHandler : HandlerBase<HelloWorldRequest>
 {
     public HelloWorldHandler(ILogger<HelloWorldHandler> logger, IMessaging messaging) : base(logger, messaging)
@@ -52,6 +48,8 @@ Subscribe handlers
 
 ```
 _messaging.SubscribeHandlers();
+or
+_messaging.SubscribeHandler<THandler, TRequest>();
 ```
-This will call the Subscribe() method from every Handler. 
+This will call the Subscribe() method from every Handler (or the specified Handler). 
 Subscribe method performs a messaging request subscription and maps the Handler() method with a request received.
