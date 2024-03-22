@@ -33,6 +33,9 @@ public class HelloWorldHandler : HandlerBase<HelloWorldRequest>
 ```
 
 ## Register handlers
+**Note**: if you are using the automatic configuration, skip this handler registration section. 
+As long as your Handler is correctly inheriting from HandlerBase, it's automatically registered.
+
 Register handler in application Startup: 
 Handler(s) can be registered using 3 ways. 
 
